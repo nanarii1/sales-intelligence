@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Intelligence · Pipeline overview</title>
+<style>
+:root{color-scheme:light;--ink:#102a35;--muted:#61737b;--bg:#edf3f3;--accent:#087c73}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:#10333c;color:white;padding:36px max(5vw,24px)}header p{color:#b5d7d7;margin:6px 0}h1{font-size:clamp(28px,4vw,42px);margin:10px 0}main{max-width:1200px;margin:auto;padding:24px}section{margin-bottom:22px}.toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:end}label{display:grid;gap:6px;font-size:14px;font-weight:600}select{padding:10px 32px 10px 12px;border:1px solid #b9caca;border-radius:8px;background:white;font:inherit;color:var(--ink)}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}.tile,.panel{background:white;border:1px solid #d9e4e4;border-radius:12px;padding:20px}.tile span{color:var(--muted);font-size:14px}.tile strong{display:block;font-size:27px;margin:8px 0;overflow-wrap:anywhere}.tile small{color:var(--muted)}.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.panel h2{margin:0 0 18px;font-size:19px}.barrow{display:grid;grid-template-columns:78px 1fr 100px;align-items:center;gap:10px;margin:14px 0;font-size:13px}.track{height:14px;background:#e5eeee;border-radius:4px}.fill{height:100%;background:var(--accent);border-radius:4px}.amount{text-align:right;font-variant-numeric:tabular-nums}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:12px 8px;border-bottom:1px solid #e3eeee}th{color:var(--muted)}footer{font-size:13px;color:var(--muted)}@media(max-width:750px){.panels{grid-template-columns:1fr}.barrow{grid-template-columns:62px 1fr 90px}main{padding:16px}}
+</style></head><body>
+<header><p>Sales Intelligence</p><h1>Pipeline overview</h1><p>Explore synthetic CRM performance by channel and month.</p></header>
+<main><section class="toolbar"><label>Month<select id="month"><option value="">All months</option></select></label><label>Channel<select id="channel"><option value="">All channels</option></select></label><p id="status" role="status"></p></section>
+<section class="kpis" aria-label="Key metrics"><div class="tile"><span>Won revenue</span><strong id="revenue">—</strong><small>Closed-won value</small></div><div class="tile"><span>Win rate</span><strong id="win">—</strong><small>Won / closed deals</small></div><div class="tile"><span>Open pipeline</span><strong id="pipeline">—</strong><small>Value still open</small></div><div class="tile"><span>Average won deal</span><strong id="average">—</strong><small>Revenue / won deals</small></div></section>
+<section class="panels"><article class="panel"><h2>Revenue by month</h2><div id="monthly"></div></article><article class="panel"><h2>Revenue by channel</h2><div id="channels"></div></article></section>
+<section class="panel"><h2>Performance by product</h2><div class="tablewrap"><table><thead><tr><th>Product</th><th>Won</th><th>Lost</th><th>Open</th><th>Revenue</th><th>Win rate</th></tr></thead><tbody id="products"></tbody></table></div></section>
+<footer id="quality"></footer></main>
+<script type="application/json" id="report">{
+  "accepted": 240,
+  "rejected": 0,
+  "rows": [
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1070000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 540000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 3610000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1150000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1710000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 570000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1140000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 5,
+      "value_cents": 5790000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 810000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1330000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1270000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 3,
+      "value_cents": 3130000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2860000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1140000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 640000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2160000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1410000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 240000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 980000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1230000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 610000
+    },
+    {
+      "month": "2026-01",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2180000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 110000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 540000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 1950000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1380000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 750000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1910000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1560000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 130000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 800000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 3570000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 290000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 3,
+      "value_cents": 1570000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 4,
+      "value_cents": 2770000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 1960000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 660000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 2710000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2550000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2000000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1250000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 720000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1590000
+    },
+    {
+      "month": "2026-02",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 720000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 4,
+      "value_cents": 1690000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 120000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1740000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1410000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2500000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2100000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1470000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 890000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 790000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 810000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 4,
+      "value_cents": 2400000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 5,
+      "value_cents": 4090000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 140000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 640000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1120000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1430000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 700000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 2110000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2170000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1560000
+    },
+    {
+      "month": "2026-03",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 4,
+      "value_cents": 3020000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 3,
+      "value_cents": 3050000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 1570000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 1850000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 520000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 2430000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 4160000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 410000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 3040000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 4,
+      "value_cents": 2700000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 3,
+      "value_cents": 1210000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 460000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 830000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 1750000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 970000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 770000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2190000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1450000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2510000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2000000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 1570000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 3,
+      "value_cents": 3260000
+    },
+    {
+      "month": "2026-04",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 3540000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1430000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1720000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 1560000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 3,
+      "value_cents": 1650000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 3,
+      "value_cents": 2130000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 1610000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 1740000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2260000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 4,
+      "value_cents": 2660000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 720000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 530000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 5,
+      "value_cents": 3990000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1360000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 280000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 1560000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 1380000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 180000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2260000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 3,
+      "value_cents": 2780000
+    },
+    {
+      "month": "2026-05",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 140000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 1560000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Inbound",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 390000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1010000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Inbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 1640000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 3,
+      "value_cents": 1770000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 920000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 3140000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Automation",
+      "stage": "Open",
+      "deals": 3,
+      "value_cents": 3030000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 1,
+      "value_cents": 1310000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Open",
+      "deals": 2,
+      "value_cents": 1600000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Outbound",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 1,
+      "value_cents": 390000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2770000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Open",
+      "deals": 1,
+      "value_cents": 440000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Analytics",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2860000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Automation",
+      "stage": "Won",
+      "deals": 3,
+      "value_cents": 2290000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Lost",
+      "deals": 2,
+      "value_cents": 2220000
+    },
+    {
+      "month": "2026-06",
+      "channel": "Partner",
+      "product": "Cloud",
+      "stage": "Won",
+      "deals": 2,
+      "value_cents": 2390000
+    }
+  ]
+}</script><script>
+const data=JSON.parse(document.getElementById('report').textContent);
+const el=id=>document.getElementById(id), money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(c/100);
+const sum=(rows,stage,field)=>rows.filter(r=>r.stage===stage).reduce((a,r)=>a+r[field],0);
+const unique=key=>[...new Set(data.rows.map(r=>r[key]))].sort();
+const totals=rows=>{const won=sum(rows,'Won','deals'),lost=sum(rows,'Lost','deals'),open=sum(rows,'Open','deals'),revenue=sum(rows,'Won','value_cents');return {won,lost,open,revenue,pipeline:sum(rows,'Open','value_cents'),rate:won+lost?Math.round(1000*won/(won+lost))/10+'%':'—',average:won?money(revenue/won):'—'}};
+for(const key of ['month','channel']) for(const value of unique(key)){const option=document.createElement('option');option.value=option.textContent=value;el(key).append(option)}
+function bars(id,keys,rows,key){const target=el(id);target.replaceChildren();const values=keys.map(k=>totals(rows.filter(r=>r[key]===k)).revenue),max=Math.max(1,...values);keys.forEach((k,i)=>{const row=document.createElement('div');row.className='barrow';const label=document.createElement('span');label.textContent=k;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(100*values[i]/max)+'%';track.append(fill);const amount=document.createElement('span');amount.className='amount';amount.textContent=money(values[i]);row.append(label,track,amount);target.append(row)})}
+function render(){const rows=data.rows.filter(r=>(!el('month').value||r.month===el('month').value)&&(!el('channel').value||r.channel===el('channel').value));const t=totals(rows);el('revenue').textContent=money(t.revenue);el('win').textContent=t.rate;el('pipeline').textContent=money(t.pipeline);el('average').textContent=t.average;el('status').textContent=(t.won+t.lost+t.open)+' opportunities';bars('monthly',unique('month'),rows,'month');bars('channels',unique('channel'),rows,'channel');el('products').replaceChildren();for(const product of unique('product')){const p=totals(rows.filter(r=>r.product===product));const tr=document.createElement('tr');for(const value of [product,p.won,p.lost,p.open,money(p.revenue),p.rate]){const td=document.createElement('td');td.textContent=value;tr.append(td)}el('products').append(tr)}}
+el('month').addEventListener('change',render);el('channel').addEventListener('change',render);el('quality').textContent='Data quality: '+data.accepted+' accepted · '+data.rejected+' rejected · synthetic data · USD';render();
+</script></body></html>
