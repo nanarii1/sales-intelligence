@@ -1,5 +1,9 @@
 # Sales Intelligence
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square) [![CI](https://github.com/nanarii1/sales-intelligence/actions/workflows/test.yml/badge.svg)](https://github.com/nanarii1/sales-intelligence/actions/workflows/test.yml)
+
+![Closed-won revenue by sales channel](media/revenue-by-channel.jpg)
+
 A self-contained sales analytics project that transforms a synthetic CRM export into a decision-support dashboard.
 
 **Python · SQLite/SQL · ETL · JavaScript · HTML/CSS · Business Intelligence**
@@ -14,6 +18,11 @@ A self-contained sales analytics project that transforms a synthetic CRM export 
 | Average won deal | Won revenue / number of won deals |
 
 Explore performance by month, channel and product. The dashboard supports filters without a server or third-party chart library.
+
+
+### Interactive filtering and CSV export
+
+The dashboard supports combined month, channel and product filters. Export CSV downloads exactly the aggregate rows matching the active selection, with counts and integer-cent values.
 
 ## Architecture
 
